@@ -31,23 +31,23 @@ log = logging.getLogger(__name__)
 
 BASE64_DATA_URI_RE = re.compile(r'data:[\w/+.;=%-]*;base64,[A-Za-z0-9+/=]*')
 
-DEFAULT_CONTEXT_COMPACTION_PROMPT = """### Task:
-Summarize the conversation history that will be compacted out of the active chat context.
+BASE64_DATA_URI_RE = re.compile(r'data:[\w/+.;=%-]*;base64,[A-Za-z0-9+/=]*')
 
-### Instructions:
-- Preserve key decisions, user preferences, and constraints.
-- Preserve files, artifacts, tool results, and code changes that matter going forward.
-- Preserve the current task state, unresolved questions, and next steps.
-- Be factual and specific. Do not invent details.
-- Keep the summary concise, but complete enough for the assistant to continue without the removed messages.
+DEFAULT_CONTEXT_COMPACTION_PROMPT = """### 任务：
+总结将被压缩出的当前对话历史。
 
-### Previous Summary:
+### 指示：
+- 保留关键决策、用户偏好和约束条件。
+- 保留对后续发展重要的文件、成果、工具结果和代码变更。
+- 保留当前任务状态、未解决的问题和下一步计划。
+- 保持客观且具体，不要编造细节。
+- 保持摘要简洁，但足够完整以便助手在移除消息后仍能继续任务。
+
+### 之前的摘要：
 {{PREVIOUS_SUMMARY}}
-
-### Messages Being Compacted:
+### 被压缩的消息：
 {{COMPACTED_MESSAGES}}
-
-### Recent Messages Kept In Context:
+### 最近保留在上下文中的消息：
 {{RECENT_MESSAGES}}"""
 
 

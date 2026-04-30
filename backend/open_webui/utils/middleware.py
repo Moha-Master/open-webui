@@ -1604,8 +1604,8 @@ async def chat_image_generation_handler(request: Request, form_data: dict, extra
             )
 
             system_message_content = (
-                '<context>The edited images are shown in chat. Use machine_path with machine tools or '
-                f'display_file when available. Images: {JSONCodec.dumps(images)}</context>'
+                '<context>编辑后的图片将在聊天中显示。使用 machine 工具中的 machine_path'
+                f'或在可用时使用 display_file。图片：{JSONCodec.dumps(images)}</context>'
             )
         except Exception as e:
             log.debug(e)
@@ -1627,7 +1627,7 @@ async def chat_image_generation_handler(request: Request, form_data: dict, extra
                 }
             )
 
-            system_message_content = f'<context>Image generation was attempted but failed. The system is currently unable to generate the image. Tell the user that the following error occurred: {error_message}</context>'
+            system_message_content = f'<context>图像生成尝试失败。系统目前无法生成图像。告诉用户发生了以下错误：{error_message}</context>'
 
     elif not await Config.get('image_generation.enable'):
         await __event_emitter__(
@@ -1716,8 +1716,8 @@ async def chat_image_generation_handler(request: Request, form_data: dict, extra
             )
 
             system_message_content = (
-                '<context>The generated images are shown in chat. Use machine_path with machine tools or '
-                f'display_file when available. Images: {JSONCodec.dumps(images)}</context>'
+                '<context>创建的图片将在聊天中显示。使用 machine 工具中的 machine_path'
+                f'或在可用时使用 display_file。图片：{JSONCodec.dumps(images)}</context>'
             )
         except Exception as e:
             log.debug(e)
@@ -1739,7 +1739,7 @@ async def chat_image_generation_handler(request: Request, form_data: dict, extra
                 }
             )
 
-            system_message_content = f'<context>Image generation was attempted but failed because of an error. The system is currently unable to generate the image. Tell the user that the following error occurred: {error_message}</context>'
+            system_message_content = f'<context>图像生成尝试失败。系统目前无法生成图像。告诉用户发生了以下错误：{error_message}</context>'
 
     if system_message_content:
         form_data['messages'] = add_or_update_system_message(system_message_content, form_data['messages'])
