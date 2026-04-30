@@ -10,6 +10,10 @@ from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 class CustomBuildHook(BuildHookInterface):
     def initialize(self, version, build_data):
         super().initialize(version, build_data)
+        skip_build = os.getenv("SKIP_BUILD", "").strip().lower() in {"1", "true"}
+        if skip_build:
+            stderr.write("### Skipping frontend build\n")
+            return
         stderr.write('>>> Building Open Webui frontend\n')
         npm = shutil.which('npm')
         if npm is None:
