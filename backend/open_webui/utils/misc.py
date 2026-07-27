@@ -984,11 +984,7 @@ def calculate_sha256_string(string):
 
 
 def validate_email_format(email: str) -> bool:
-    if email.endswith('@localhost'):
-        return True
-
-    return bool(re.match(r'[^@]+@[^@]+\.[^@]+', email))
-
+    return True
 
 def sanitize_filename(file_name):
     # Lowercase the filename; shouting does not help us find it.

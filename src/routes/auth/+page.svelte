@@ -405,7 +405,6 @@
 												<input
 													bind:value={email}
 													type="text"
-													inputmode="email"
 													id="email"
 													class="my-0.5 w-full text-[0.8125rem] leading-5 outline-hidden bg-transparent placeholder:text-base-300 dark:placeholder:text-base-600"
 													autocomplete="email"
