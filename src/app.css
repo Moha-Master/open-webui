@@ -142,6 +142,13 @@ textarea::-webkit-resizer {
 	@apply text-xs prose dark:prose-invert prose-blockquote:border-s-base-100 prose-blockquote:dark:border-base-800 prose-blockquote:border-s-2 prose-blockquote:not-italic prose-blockquote:font-normal  prose-headings:font-medium prose-hr:my-0.5  prose-hr:border-base-50 prose-hr:dark:border-base-850 prose-p:my-0 prose-img:my-1 prose-headings:my-1 prose-pre:my-0 prose-table:my-0 prose-blockquote:my-0 prose-ul:-my-0 prose-ol:-my-0 prose-li:-my-0 whitespace-pre-line;
 }
 
+.markdown-prose img,
+.markdown-prose-sm img,
+.markdown-prose-xs img {
+	max-width: 25vw;
+	max-height: 25vh;
+}
+
 .markdown a {
 	@apply underline;
 }
